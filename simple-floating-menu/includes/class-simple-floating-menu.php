@@ -3,9 +3,6 @@
 /**
  * The plugin's own class.
  *
- * Kept out of the plugin file so that it is only read when the plugin is
- * actually going to run. See the sfm_load_plugin filter.
- *
  * @package Simple_Floating_Menu
  */
 
@@ -87,11 +84,7 @@ if (!class_exists('Simple_Floating_Menu')) {
             add_menu_page($page_title, $menu_title, $capability, $slug, $callback, $icon, $position);
         }
 
-        /*
-         * Free vs Pro: what the premium version adds, side by side with what
-         * this one does, and the way to get it. Registered on its own late
-         * hook so it lands after the plugin's other pages.
-         */
+        /* Free vs Pro: what the premium version adds, side by side with what this one does. */
 
         public function load_upgrade_menu() {
             $hook = add_submenu_page(
@@ -139,7 +132,8 @@ if (!class_exists('Simple_Floating_Menu')) {
                 wp_enqueue_script('sfm-admin-script', SFM_URL . 'assets/js/admin-scripts.js', array('jquery', 'jquery-ui-slider', 'jquery-ui-sortable'), SFM_VERSION, true);
                 wp_localize_script('sfm-admin-script', 'sfm_obj', array(
                     'nonce' => wp_create_nonce('sfm_nonce_update'),
-                    'ajax_url' => admin_url('admin-ajax.php')
+                    'ajax_url' => admin_url('admin-ajax.php'),
+                    'last_button' => __('At least one button is needed. Clear its Button Url to hide it.', 'simple-floating-menu')
                 ));
 
                 wp_enqueue_style('wp-color-picker');
@@ -171,7 +165,7 @@ if (!class_exists('Simple_Floating_Menu')) {
                     'id' => uniqid('sfm-'),
                     'label' => '',
                     'icon' => 'icofont-dart',
-                    'url' => 'http://',
+                    'url' => '',
                     'classes' => '',
                     'attr_title' => '',
                     'action' => 'default',
@@ -467,7 +461,7 @@ if (!class_exists('Simple_Floating_Menu')) {
                                                 <div class="form-row">
                                                     <label class="form-label"><?php esc_html_e('Button Url', 'simple-floating-menu'); ?></label>
                                                     <div class="form-field">
-                                                        <input name="sfm_settings[buttons][<?php echo esc_attr($count); ?>][url]" type="text" value="<?php echo esc_attr($button['url']); ?>" class="regular-text sfm-ltr" data-default="http://" />
+                                                        <input name="sfm_settings[buttons][<?php echo esc_attr($count); ?>][url]" type="text" value="<?php echo esc_attr($button['url']); ?>" class="regular-text sfm-ltr" data-default="" />
                                                         <p class="form-description"><?php esc_html_e('Leaving empty will not display the button', 'simple-floating-menu'); ?></p>
                                                     </div>
                                                 </div>
@@ -483,7 +477,7 @@ if (!class_exists('Simple_Floating_Menu')) {
                                                     <div class="form-field">
                                                         <label class="form-label">
                                                             <?php
-                                                            $checkbox_val = isset($button['open_new_tab']) ? true : false;
+                                                            $checkbox_val = !empty($button['open_new_tab']);
                                                             ?>
                                                             <input name="sfm_settings[buttons][<?php echo esc_attr($count); ?>][open_new_tab]" type="checkbox" value="1" <?php checked($checkbox_val, 1); ?>>
                                                             <?php esc_html_e('Open in New Tab', 'simple-floating-menu'); ?>
@@ -638,11 +632,11 @@ if (!class_exists('Simple_Floating_Menu')) {
                                             <td>
                                                 <ul class="sfm-shadow-fields">
                                                     <li class="sfm-shadow-settings-field">
-                                                        <input type="number" name="sfm_settings[button_shadow][x]" value="<?php echo absint($sfm_settings['button_shadow']['x']) ?>">
+                                                        <input type="number" name="sfm_settings[button_shadow][x]" value="<?php echo intval($sfm_settings['button_shadow']['x']) ?>">
                                                         <label><?php esc_html_e('X', 'simple-floating-menu'); ?></label>
                                                     </li>
                                                     <li class="sfm-shadow-settings-field">
-                                                        <input type="number" name="sfm_settings[button_shadow][y]" value="<?php echo absint($sfm_settings['button_shadow']['y']) ?>">
+                                                        <input type="number" name="sfm_settings[button_shadow][y]" value="<?php echo intval($sfm_settings['button_shadow']['y']) ?>">
                                                         <label><?php esc_html_e('Y', 'simple-floating-menu'); ?></label>
                                                     </li>
                                                     <li class="sfm-shadow-settings-field">
@@ -678,8 +672,8 @@ if (!class_exists('Simple_Floating_Menu')) {
                                             <td>
                                                 <?php
                                                 echo '<div class="sfm-range-slider">';
-                                                echo '<div class="range-input"  value="' . absint($sfm_settings['icon_position']) . '" data-min="-40" data-max="40" data-step="1"></div>';
-                                                echo '<input class="range-input-selector sfm-icon-position" type="hidden" value="' . absint($sfm_settings['icon_position']) . '" name="sfm_settings[icon_position]"/>';
+                                                echo '<div class="range-input"  value="' . intval($sfm_settings['icon_position']) . '" data-min="-40" data-max="40" data-step="1"></div>';
+                                                echo '<input class="range-input-selector sfm-icon-position" type="hidden" value="' . intval($sfm_settings['icon_position']) . '" name="sfm_settings[icon_position]"/>';
                                                 echo '</div>';
                                                 ?>
                                             </td>
@@ -946,7 +940,7 @@ if (!class_exists('Simple_Floating_Menu')) {
                                                     <div class="sfm-dropzone-wrapper">
                                                         <div class="sfm-dropzone-desc">
                                                             <i class="icofont-download"></i>
-                                                            <p><?php esc_html_e("Choose an json file or drag it here", "simple-floating-menu"); ?></p>
+                                                            <p><?php esc_html_e("Choose a JSON file or drag it here", "simple-floating-menu"); ?></p>
                                                         </div>
                                                         <input type="file" name="sfm_import_file" class="sfm-dropzone">
                                                     </div>
@@ -980,6 +974,11 @@ if (!class_exists('Simple_Floating_Menu')) {
             </div> <?php
         }
 
+        /* A ticked box posts a value, an unticked one nothing; an imported file says "no" outright. */
+        private static function switch_on($settings, $key) {
+            return isset($settings[$key]) && !in_array($settings[$key], array('no', 'off', '', false, 0, '0'), true);
+        }
+
         public function sanitize_form($sfm_settings) {
             $defaults = self::default_settings();
 
@@ -989,9 +988,7 @@ if (!class_exists('Simple_Floating_Menu')) {
             $valid_templates = array('sfm-template-1', 'sfm-template-2', 'sfm-template-3');
             $valid_actions = array('default', 'scroll_sectionid', 'scroll_to_top', 'scroll_to_bottom');
             $valid_icons = array_merge(sfm_font_awesome_icon_array(), sfm_materialdesignicons_array(), sfm_essential_icon_array(), sfm_icofont_icon_array(), sfm_eleganticons_array());
-            /* Premium says these may be left empty to fall back to the default,
-               so an empty one is handed the default rather than being read as
-               a zero. */
+            /* Premium lets these be empty to use the default, so an empty one gets the default, not zero. */
             foreach (array('button_height', 'button_width', 'icon_size', 'icon_position', 'button_spacing',
                            'top_offset', 'bottom_offset', 'left_offset', 'right_offset', 'zindex') as $sfm_num) {
                 if (isset($sfm_settings[$sfm_num]) && $sfm_settings[$sfm_num] === '') {
@@ -1009,9 +1006,9 @@ if (!class_exists('Simple_Floating_Menu')) {
             $right_offset = (int) $sfm_settings['right_offset'];
             $button_spacing = (int) $sfm_settings['button_spacing'];
 
-            $sanitize_settings['enable_sfm'] = isset($sfm_settings['enable_sfm']) ? 'yes' : 'no';
-            $sanitize_settings['enable_sfm_setting'] = isset($sfm_settings['enable_sfm_setting']) ? 'yes' : 'no';
-            $sanitize_settings['sfm_load_google_font_locally'] = isset($sfm_settings['sfm_load_google_font_locally']) ? 'yes' : 'no';
+            $sanitize_settings['enable_sfm'] = self::switch_on($sfm_settings, 'enable_sfm') ? 'yes' : 'no';
+            $sanitize_settings['enable_sfm_setting'] = self::switch_on($sfm_settings, 'enable_sfm_setting') ? 'yes' : 'no';
+            $sanitize_settings['sfm_load_google_font_locally'] = self::switch_on($sfm_settings, 'sfm_load_google_font_locally') ? 'yes' : 'no';
             $sanitize_settings['template'] = isset($sfm_settings['template']) && in_array($sfm_settings['template'], $valid_templates) ? $sfm_settings['template'] : $defaults['template'];
             $sanitize_settings['position'] = in_array($sfm_settings['position'], $valid_positions) ? $sfm_settings['position'] : $defaults['position'];
             $sanitize_settings['orientation'] = in_array($sfm_settings['orientation'], $valid_orientation) ? $sfm_settings['orientation'] : $defaults['orientation'];
@@ -1053,9 +1050,7 @@ if (!class_exists('Simple_Floating_Menu')) {
                     } elseif ($key == 'tool_tip_text') {
                         $sanitize_settings['buttons'][$index][$key] = sanitize_text_field($value);
                     } elseif ($key == 'open_new_tab' || $key == 'tooltip_enable') {
-                        /* An unticked box posts nothing, so arriving at all is
-                           what makes it on; the value still decides for a menu
-                           built in code rather than on the screen. */
+                        /* An unticked box posts nothing, so arriving at all means on. */
                         $sanitize_settings['buttons'][$index][$key] = (bool) $value;
                     } elseif ($key == 'action') {
                         $sanitize_settings['buttons'][$index][$key] = in_array($value, $valid_actions, true) ? $value : 'default';
@@ -1088,10 +1083,7 @@ if (!class_exists('Simple_Floating_Menu')) {
             $sanitize_settings['tooltip_font']['size'] = (10 <= $font_size && $font_size <= 60 && is_int($font_size)) ? $font_size : (int) $defaults['tooltip_font']['size'];
             $sanitize_settings['tooltip_font']['line_height'] = (0.5 <= $line_height && $line_height <= 5 && is_float($line_height)) ? $line_height : (float) $defaults['tooltip_font']['line_height'];
             $sanitize_settings['tooltip_font']['letter_spacing'] = (-5 <= $letter_spacing && $letter_spacing <= 5 && is_float($letter_spacing)) ? $letter_spacing : (float) $defaults['tooltip_font']['letter_spacing'];
-            /* The Display panel. A box is read by the value that arrives rather
-               than by arriving at all: the design panels are saved on their
-               own, over what is already stored, so a box that posted nothing
-               when it came off could never be unticked again. */
+            /* The Display panel: read by the posted value, as the panels save over what is stored. */
             $valid_conditions = array('show_all', 'hide_all', 'show_selected', 'hide_selected');
             $sanitize_settings['display_condition'] = isset($sfm_settings['display_condition']) && in_array($sfm_settings['display_condition'], $valid_conditions, true) ? $sfm_settings['display_condition'] : $defaults['display_condition'];
 

@@ -3,7 +3,7 @@
  * Plugin Name: Simple Floating Menu
  * Plugin URI: https://github.com/pzstar/simple-floating-menu
  * Description: Simple Floating Menu adds a stylish designed menu in your website.
- * Version: 1.6.0
+ * Version: 1.6.1
  * Author: HashThemes
  * Author URI:  https://hashthemes.com
  * Text Domain: simple-floating-menu
@@ -15,24 +15,15 @@
 if (!defined('ABSPATH'))
     exit;
 
-define('SFM_VERSION', '1.6.0');
+define('SFM_VERSION', '1.6.1');
 define('SFM_FILE', __FILE__);
 define('SFM_PLUGIN_BASENAME', plugin_basename(SFM_FILE));
 define('SFM_PATH', plugin_dir_path(SFM_FILE));
 define('SFM_URL', plugins_url('/', SFM_FILE));
 
 /**
- * Whether this plugin should load.
- *
- * Everything the plugin does is loaded through this, so another plugin can
- * stand it down without it having to be deactivated. The premium version does
- * exactly that: it draws the same menus, and the two running together would
- * give a site two of them and two copies of the icon fonts.
- *
- * The answer is asked for on plugins_loaded rather than here, so a plugin
- * loaded after this one still gets its say.
- *
- *     add_filter('sfm_load_plugin', '__return_false');
+ * Whether this plugin should load. The premium plugin stands it down with
+ * add_filter('sfm_load_plugin', '__return_false').
  *
  * @since 1.4.0
  * @return bool
@@ -51,9 +42,9 @@ function simple_floating_menu() {
 
     require_once SFM_PATH . 'includes/class-simple-floating-menu.php';
     require_once SFM_PATH . 'inc/icon-names-migration.php';
+    require_once SFM_PATH . 'inc/sale.php';
 
-    /* Standalone menus, kept entirely within the standalone folder.
-       Remove this single line to remove the feature. */
+    /* Standalone menus, kept entirely within the standalone folder. */
     require_once SFM_PATH . 'standalone/class-sfm-standalone.php';
 
     Simple_Floating_Menu::get_instance();

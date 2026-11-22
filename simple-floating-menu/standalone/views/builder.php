@@ -48,7 +48,7 @@ $sfm_shadow_fields = array(
 $sfm_numbers = array(
     'button_height' => array(__('Button Size (px)', 'simple-floating-menu'), 40, 200),
     'button_width' => array(__('Button Width (px)', 'simple-floating-menu'), 40, 200),
-    'icon_size' => array(__('Font/Image Icon Size (px)', 'simple-floating-menu'), 10, 60),
+    'icon_size' => array(__('Icon Size (px)', 'simple-floating-menu'), 10, 60),
     'icon_position' => array(__('Icon Offset (px)', 'simple-floating-menu'), -40, 40),
     'button_spacing' => array(__('Spacing Between Buttons (px)', 'simple-floating-menu'), 0, 200),
     'top_offset' => array(__('Offset from Top (px)', 'simple-floating-menu'), 0, 200),
@@ -127,9 +127,7 @@ $sfm_colors = array(
         </div>
 
         <?php
-        /* The design card. Everything that decides how the menu looks sits
-           behind this one button, the way it does in the premium plugin, so the
-           button list below is not competing with a wall of settings. */
+        /* The design card. */
         $sfm_template_number = str_replace('sfm-template-', '', $settings['template']);
         $sfm_thumbnail = SFM_PATH . 'assets/images/templates/template' . $sfm_template_number . '.jpg';
         $sfm_facts = array(
@@ -160,7 +158,7 @@ $sfm_colors = array(
                 <?php } ?>
 
                 <p class="sfm-design-note">
-                    <?php esc_html_e('Template, placement, button shape and size, shadow and tooltip type. Saved together with this menu.', 'simple-floating-menu'); ?>
+                    <?php esc_html_e('Template, placement, button shape and size, colors, tooltip style and where the menu shows. Saved together with this menu.', 'simple-floating-menu'); ?>
                 </p>
             </div>
 
@@ -225,7 +223,7 @@ $sfm_colors = array(
                     </select>
 
                     <p class="sfm-hint">
-                        <?php esc_html_e('Drag to reorder. A floating menu shows every button in one row.', 'simple-floating-menu'); ?>
+                        <?php esc_html_e('Drag to reorder. The menu shows the buttons in this order.', 'simple-floating-menu'); ?>
                     </p>
                 </div>
             </div>
@@ -240,9 +238,7 @@ $sfm_colors = array(
         </div>
 
         <?php
-        /* The design settings, in the premium plugin's own frame: the WordPress
-           media modal shell it uses, a title naming the open panel, a menu
-           column, the panels, and a toolbar. */
+        /* The design settings, in the premium plugin's own frame. */
         ?>
         <div id="sfm-mega-menu" class="sfm-mega-menu" hidden>
             <div class="sfm-modal media-modal wp-core-ui">
@@ -375,10 +371,7 @@ $sfm_colors = array(
                                             </div>
 
                                             <?php
-                                            /* This plugin sizes buttons on two axes and can nudge the
-                                               icon; premium offers one size and no nudge. These carry
-                                               the rest through so a menu already using them is not
-                                               flattened, and the width follows the size when it is set. */
+                                            /* This plugin sizes buttons on two axes and can nudge the icon; premium offers one size and no nudge. */
                                             ?>
                                             <input type="hidden" id="sfm-button_width" name="sfm[button_width]" value="<?php echo esc_attr($settings['button_width']); ?>"/>
                                             <input type="hidden" name="sfm[icon_position]" value="<?php echo esc_attr($settings['icon_position']); ?>"/>
@@ -400,7 +393,7 @@ $sfm_colors = array(
                                         <div class="sfm-settings-fields">
                                             <input type="number" name="sfm[scroll_offset]" min="0" max="500" step="1"
                                                    value="<?php echo esc_attr($settings['scroll_offset']); ?>"/>
-                                            <p class="sfm-description"><?php esc_html_e('The amount of top spacing when link is clicked to link to scroll to the section', 'simple-floating-menu'); ?></p>
+                                            <p class="sfm-description"><?php esc_html_e('Space left above a section when a button scrolls to it', 'simple-floating-menu'); ?></p>
                                         </div>
                                     </div>
 
@@ -455,7 +448,7 @@ $sfm_colors = array(
                                     </div>
 
                                     <div class="sfm-settings-row">
-                                        <label><?php esc_html_e('ToolTip', 'simple-floating-menu'); ?></label>
+                                        <label><?php esc_html_e('Tooltip', 'simple-floating-menu'); ?></label>
                                         <div class="sfm-settings-fields">
                                             <div class="sfm-settings-list-row">
                                                 <div class="sfm-settings-list">
@@ -583,9 +576,7 @@ $sfm_colors = array(
 
                                 <div class="sfm-panel" data-panel="display" hidden>
                                     <?php
-                                    /* The premium plugin's own display panel, brought across field for
-                                       field: the same rows, the same names, the same way of showing and
-                                       hiding the lists under them. */
+                                    /* The premium plugin's own display panel, brought across field for field. */
                                     $sfm_chosen_pages = array_map('intval', (array) $settings['specific_pages']);
                                     $sfm_chosen_types = (array) $settings['cpt_pages'];
                                     $sfm_chosen_archives = (array) $settings['specific_archive'];
@@ -609,9 +600,7 @@ $sfm_colors = array(
                                             <label><?php esc_html_e('Default WordPress Pages', 'simple-floating-menu') ?></label>
                                             <div class="sfm-settings-fields sfm-setting-checkbox-field">
                                                 <?php
-                                                /* A box that came off would otherwise post nothing at all, and
-                                                   the design panels are saved over what is already stored, so
-                                                   each of these carries a partner that always posts. */
+                                                /* An unticked box posts nothing, so each has a partner that always posts. */
                                                 ?>
                                                 <p>
                                                     <input type="hidden" name="sfm[front_pages]" value="off"/>
@@ -628,7 +617,7 @@ $sfm_colors = array(
                                                 <p>
                                                     <input type="hidden" name="sfm[archive_pages]" value="off"/>
                                                     <input type="checkbox" name="sfm[archive_pages]" value="on" id="sfm_archive_pages" <?php checked($settings['archive_pages'], 'on'); ?>/>
-                                                           <label for="sfm_archive_pages"><?php esc_html_e('All Archive Page', 'simple-floating-menu'); ?></label>
+                                                           <label for="sfm_archive_pages"><?php esc_html_e('All Archive Pages', 'simple-floating-menu'); ?></label>
                                                 </p>
 
                                                 <p>
@@ -651,7 +640,7 @@ $sfm_colors = array(
                                                         ?>
                                                         <p>
                                                             <input type="checkbox" name="sfm[cpt_pages][]" class="sfm-hide-show-cpt-posts" id="sfm-hscpt-<?php echo esc_attr($sfm_post_type); ?>" data-posttype="<?php echo esc_attr($sfm_post_type); ?>" value="<?php echo esc_attr($sfm_post_type); ?>" <?php checked(in_array($sfm_post_type, $sfm_chosen_types)); ?>/>
-                                                                   <label for="sfm-hscpt-<?php echo esc_attr($sfm_post_type); ?>"><?php echo esc_html('All ' . ucwords($sfm_post_type)); ?></label>
+                                                                   <label for="sfm-hscpt-<?php echo esc_attr($sfm_post_type); ?>"><?php /* translators: %s: post type plural name, e.g. Pages */ echo esc_html(sprintf(__('All %s', 'simple-floating-menu'), get_post_type_object($sfm_post_type)->labels->name)); ?></label>
                                                         </p>
                                                         <?php
                                                     }
@@ -678,7 +667,7 @@ $sfm_colors = array(
                                                         ?>
                                                         <p>
                                                             <input type="checkbox" name="sfm[specific_archive][]" id="sfm-archive-<?php echo esc_attr($sfm_post_type); ?>" value="<?php echo esc_attr($sfm_post_type); ?>" <?php checked(in_array($sfm_post_type, $sfm_chosen_archives)); ?> />
-                                                                   <label for="sfm-archive-<?php echo esc_attr($sfm_post_type); ?>"><?php echo esc_html(ucwords($sfm_post_type)); ?></label>
+                                                                   <label for="sfm-archive-<?php echo esc_attr($sfm_post_type); ?>"><?php echo esc_html(get_post_type_object($sfm_post_type)->labels->name); ?></label>
                                                         </p>
                                                         <?php
                                                     }
@@ -694,8 +683,8 @@ $sfm_colors = array(
                                                 <div class="sfm-settings-row sfm-hide-singular" id="sfm-cpt-<?php echo esc_attr($sfm_post_type); ?>" style="<?php echo in_array($sfm_post_type, $sfm_chosen_types) ? 'display: none;' : ''; ?>">
                                                     <label>
                                                         <?php
-                                                        esc_html_e('Specific ', 'simple-floating-menu');
-                                                        echo esc_html(ucwords($sfm_post_type));
+                                                        /* translators: %s: post type singular name, e.g. Page */
+                                                        echo esc_html(sprintf(__('Specific %s', 'simple-floating-menu'), get_post_type_object($sfm_post_type)->labels->singular_name));
                                                         ?>
                                                     </label>
                                                     <div class="sfm-settings-fields sfm-specific-pages-ids" data-selected="<?php echo esc_attr($sfm_chosen_list); ?>" data-type="<?php echo esc_attr($sfm_post_type); ?>">
@@ -708,11 +697,7 @@ $sfm_colors = array(
                                         ?>
 
                                         <?php
-                                        /* Emptying a list posts nothing of its own, so each one carries an
-                                           entry the sanitiser drops again. The pages are the exception:
-                                           their pickers fill themselves in when the panel is first opened,
-                                           so until that has happened this entry stays out of the way and
-                                           the stored list is left alone. */
+                                        /* Emptying a list posts nothing of its own, so each one carries an entry the sanitiser drops again. */
                                         ?>
                                         <input type="hidden" name="sfm[cpt_pages][]" value=""/>
                                         <input type="hidden" name="sfm[specific_archive][]" value=""/>
@@ -738,8 +723,7 @@ $sfm_colors = array(
         </div>
 
         <?php
-        /* Premium leaves the panels open after a save and says so with a
-           notice that slides in and goes away on its own. */
+        /* Premium leaves the panels open after a save. */
         ?>
         <div class="sfm-alert">
             <span class="sfm-alert-message"></span>
