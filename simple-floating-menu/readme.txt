@@ -3,7 +3,7 @@ Contributors: hashthemes
 Tags: floating menu, floating buttons, sticky buttons, social buttons, back to top
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -250,6 +250,10 @@ Prefer a single bar with a live preview? Open the Simple Floating Menu screen in
 11. Display settings for a menu: show or hide it on all pages, or only on the pages you pick.
 
 == Changelog ==
+= 1.6.2 - 7 Dec, 2026 =
+* New: a Documentation menu item, opening in a new tab.
+* New: a Documentation button on the settings screen and in the menu builder, opening the matching section of the documentation.
+
 = 1.6.1 - 22 Nov, 2026 =
 * New: during the Black Friday and Christmas & New Year sales, a floating sale button on the plugin's screens shows the Super Floating & Flying Menu deal. It can be hidden until the next sale.
 * New: a Sale badge on the Free vs Pro menu item and a deal link on the Plugins screen while a sale is on.
