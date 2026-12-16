@@ -2,8 +2,8 @@
 Contributors: hashthemes
 Tags: floating menu, floating buttons, sticky buttons, social buttons, back to top
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 1.6.2
+Tested up to: 7.2
+Stable tag: 1.6.3
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -73,7 +73,7 @@ Both run on the same front end and can be used together.
 
 <h4>Want more than a floating bar?</h4>
 
-<a href="https://1.envato.market/LPXYao" target="_blank">Super Floating &amp; Flying Menu</a> is the premium version. It keeps everything above and turns it into a complete menu toolkit:
+<a href="https://demo.hashthemes.com/super-floating-and-flying-menu/" target="_blank">Super Floating &amp; Flying Menu</a> is the premium version. It keeps everything above and turns it into a complete menu toolkit:
 
 <ul>
 <li><strong>100+ ready made menus</strong>, browsed by category with a screenshot of each and imported in one click</li>
@@ -85,7 +85,7 @@ Both run on the same front end and can be used together.
 
 **Your menus come with you.** The premium version reads the menus you build on the Floating Menus screen exactly as they are, so upgrading never means starting again.
 
-<a href="https://1.envato.market/LPXYao" target="_blank">Get Super Floating &amp; Flying Menu</a> | <a href="https://demo.hashthemes.com/super-floating-and-flying-menu/" target="_blank">See the live demos</a> | <a href="https://demo.hashthemes.com/super-floating-and-flying-menu/template-gallery/" target="_blank">Browse the 100+ templates</a>
+<a href="https://demo.hashthemes.com/super-floating-and-flying-menu/" target="_blank">Get Super Floating &amp; Flying Menu</a> | <a href="https://demo.hashthemes.com/super-floating-and-flying-menu/template-gallery/" target="_blank">Browse the 100+ templates</a>
 
 <h4>Free and premium at a glance</h4>
 <ul>
@@ -157,7 +157,7 @@ Inside the plugin, under Simple Floating Menu > Free vs Pro, or on the Free vs P
 
 == Premium Upgrade ==
 
-Everything in <a href="https://1.envato.market/LPXYao" target="_blank">Super Floating &amp; Flying Menu</a>, the premium version of this plugin.
+Everything in <a href="https://demo.hashthemes.com/super-floating-and-flying-menu/" target="_blank">Super Floating &amp; Flying Menu</a>, the premium version of this plugin.
 
 <h4>Start from 100+ ready made menus</h4>
 <ul>
@@ -221,7 +221,7 @@ Everything in <a href="https://1.envato.market/LPXYao" target="_blank">Super Flo
 
 Upgrading never means starting again. The premium version reads the menus you built on the Floating Menus screen exactly as they are, and this plugin steps aside by itself while the premium one is active.
 
-<a href="https://1.envato.market/LPXYao" target="_blank">Get Super Floating &amp; Flying Menu</a> | <a href="https://demo.hashthemes.com/super-floating-and-flying-menu/" target="_blank">See the live demos</a> | <a href="https://demo.hashthemes.com/super-floating-and-flying-menu/template-gallery/" target="_blank">Browse the 100+ templates</a>
+<a href="https://demo.hashthemes.com/super-floating-and-flying-menu/" target="_blank">Get Super Floating &amp; Flying Menu</a> | <a href="https://demo.hashthemes.com/super-floating-and-flying-menu/template-gallery/" target="_blank">Browse the 100+ templates</a>
 
 Questions before you buy? Email support@hashthemes.com
 
@@ -250,6 +250,10 @@ Prefer a single bar with a live preview? Open the Simple Floating Menu screen in
 11. Display settings for a menu: show or hide it on all pages, or only on the pages you pick.
 
 == Changelog ==
+= 1.6.3 - 15 Dec, 2026 =
+* Changed: the upgrade links in the plugin and the readme now open the Super Floating & Flying Menu demo site.
+* Compatibility test with WordPress version 7.2
+
 = 1.6.2 - 7 Dec, 2026 =
 * New: a Documentation menu item, opening in a new tab.
 * New: a Documentation button on the settings screen and in the menu builder, opening the matching section of the documentation.

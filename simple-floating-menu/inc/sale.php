@@ -71,7 +71,7 @@ if (!class_exists('SFM_Sale')) {
 
     class SFM_Sale {
 
-        const PRO_URL = 'https://1.envato.market/LPXYao';
+        const PRO_URL = 'https://demo.hashthemes.com/super-floating-and-flying-menu/';
 
         private $sale = false;
 

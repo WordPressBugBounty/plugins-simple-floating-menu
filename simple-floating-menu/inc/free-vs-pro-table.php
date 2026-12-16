@@ -7,7 +7,7 @@
 
 defined('ABSPATH') or die;
 
-$sfm_pro_url = 'https://1.envato.market/LPXYao';
+$sfm_pro_url = 'https://demo.hashthemes.com/super-floating-and-flying-menu/';
 $sfm_demo_url = 'https://demo.hashthemes.com/super-floating-and-flying-menu/';
 
 $sfm_comparison = array(
